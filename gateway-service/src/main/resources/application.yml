@@ -1,0 +1,58 @@
+server:
+  port: 8080
+
+spring:
+  application:
+    name: gateway-service
+  cloud:
+    gateway:
+      routes:
+        - id: user-service
+          uri: http://localhost:8091
+          predicates:
+            - Path=/users/**
+        - id: staff-service
+          uri: http://localhost:8092
+          predicates:
+            - Path=/staffs/**
+        - id: bus-service
+          uri: http://localhost:8095
+          predicates:
+            - Path=/buses/**
+        - id: driver-service
+          uri: http://localhost:8093
+          predicates:
+            - Path=/drivers/**
+        - id: schedule-service
+          uri: http://localhost:8096
+          predicates:
+            - Path=/schedules/**
+        - id: reservation-service
+          uri: http://localhost:8097
+          predicates:
+            - Path=/reservations/**
+        - id: payment-service
+          uri: http://localhost:8098
+          predicates:
+            - Path=/payments/**
+        - id: passenger-service
+          uri: http://localhost:8090
+          predicates:
+            - Path=/passengers/**
+        - id: admin-service
+          uri: http://localhost:8099
+          predicates:
+            - Path=/admins/**
+
+    discovery:
+      client:
+        enabled: true
+      route-definition-locator:
+        enabled: true
+
+eureka:
+  client:
+    service-url:
+      defaultZone: http://localhost:8761/eureka/
+  instance:
+    prefer-ip-address: true
